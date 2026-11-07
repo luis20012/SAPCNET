@@ -1,0 +1,60 @@
+<Window x:Class="JuninComercial.Desktop.Views.EstablishmentsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Establecimientos" Height="600" Width="750">
+    <DockPanel Margin="20">
+        <TextBlock DockPanel.Dock="Top" Text="Establecimientos" FontSize="20" FontWeight="Bold" Margin="0,0,0,16"/>
+
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="300"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Nombre:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtName" Grid.Row="0" Grid.Column="1" Margin="0,0,0,10" MaxLength="255"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Dirección:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtStreet" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10" MaxLength="200"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Departamento:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CmbDepartment" Grid.Row="2" Grid.Column="1" Margin="0,0,0,10"
+                      DisplayMemberPath="Name" SelectedValuePath="IdDepartment"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Zona:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CmbZone" Grid.Row="3" Grid.Column="1"
+                      DisplayMemberPath="Name" SelectedValuePath="IdZone"/>
+        </Grid>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,16">
+            <Button Content="Crear" Padding="12,4" Margin="0,0,10,0" Click="BtnCrear_Click"/>
+            <Button Content="Modificar" Padding="12,4" Margin="0,0,10,0" Click="BtnModificar_Click"/>
+            <Button Content="Eliminar" Padding="12,4" Margin="0,0,10,0" Click="BtnEliminar_Click"/>
+            <Button Content="Limpiar" Padding="12,4" Click="BtnLimpiar_Click"/>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Volver" Padding="12,4" Click="BtnVolver_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="Table" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" SelectionChanged="Table_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Width="50" Binding="{Binding IdEstablishment}"/>
+                <DataGridTextColumn Header="Nombre" Width="180" Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Dirección" Width="150" Binding="{Binding Street}"/>
+                <DataGridTextColumn Header="Departamento" Width="150" Binding="{Binding DepartmentName}"/>
+                <DataGridTextColumn Header="Zona" Width="*" Binding="{Binding ZoneName}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

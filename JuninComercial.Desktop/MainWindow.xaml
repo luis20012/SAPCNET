@@ -15,12 +15,36 @@
             <MenuItem Header="_Editar">
                 <MenuItem Header="Eliminar _Comercio"/>
             </MenuItem>
+            <MenuItem Header="E_ntidades">
+                <MenuItem Header="_Comercios" Click="MenuEntidades_Click"/>
+                <MenuItem Header="Co_mentarios" Click="MenuComentarios_Click"/>
+            </MenuItem>
             <MenuItem Header="_Mantenimiento">
                 <MenuItem Header="_Países" Click="MenuPaises_Click"/>
+                <MenuItem Header="P_rovincias" Click="MenuProvincias_Click"/>
                 <MenuItem Header="_Departamentos" Click="MenuDepartamentos_Click"/>
+                <MenuItem Header="D_istritos" Click="MenuDistritos_Click"/>
+                <Separator/>
+                <MenuItem Header="_Zonas" Click="MenuZonas_Click"/>
+                <MenuItem Header="_Estados" Click="MenuEstados_Click"/>
+                <MenuItem Header="Di_mensiones" Click="MenuDimensiones_Click"/>
+                <MenuItem Header="_Categorías" Click="MenuCategorias_Click"/>
+                <Separator/>
+                <MenuItem Header="_Proveedores" Click="MenuProveedores_Click"/>
+                <MenuItem Header="Pr_opietarios" Click="MenuPropietarios_Click"/>
+                <MenuItem Header="Ca_lificaciones" Click="MenuCalificaciones_Click"/>
+                <MenuItem Header="_Tipos de Entidad" Click="MenuTiposEntidad_Click"/>
+                <MenuItem Header="Es_tablecimientos" Click="MenuEstablecimientos_Click"/>
+                <MenuItem Header="E_mprendedores" Click="MenuEmprendedores_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Seguridad">
+                <MenuItem Header="_Usuarios" Click="MenuUsuarios_Click"/>
+                <MenuItem Header="_Credenciales" Click="MenuLogins_Click"/>
+                <MenuItem Header="_Perfiles" Click="MenuPerfiles_Click"/>
+                <MenuItem Header="_Asignar Perfiles" Click="MenuUserProfiles_Click"/>
             </MenuItem>
             <MenuItem Header="_Ayuda">
-                <MenuItem Header="_Acerca de"/>
+                <MenuItem Header="_Acerca de" Click="MenuAcercaDe_Click"/>
             </MenuItem>
         </Menu>
 
@@ -50,7 +74,7 @@
             </DataGrid>
 
             <Button Grid.Row="3" x:Name="PrimaryButton" Content="Nuevo Comercio"
-                    HorizontalAlignment="Center" Padding="12,4"/>
+                    HorizontalAlignment="Center" Padding="12,4" Click="MenuEntidades_Click"/>
         </Grid>
     </DockPanel>
 </Window>
