@@ -13,7 +13,7 @@ public class EstablishmentRepository
             SELECT e.id_establishment, e.name, e.id_departament, e.id_address, e.id_zone,
                    d.name AS dept_name, z.name AS zone_name, a.street
             FROM establishment e
-            LEFT JOIN departament d ON d.id_departament = e.id_departament
+            LEFT JOIN department d ON d.id_department = e.id_departament
             LEFT JOIN zone z ON z.id_zone = e.id_zone
             LEFT JOIN address a ON a.id_address = e.id_address
             ORDER BY e.name
@@ -148,14 +148,14 @@ public class EstablishmentRepository
     public List<Department> ListarDepartamentos()
     {
         var lista = new List<Department>();
-        const string sql = "SELECT id_departament, name FROM departament ORDER BY name";
+        const string sql = "SELECT id_department, name FROM department ORDER BY name";
         try
         {
             using var conn = DatabaseConnectionFactory.Create();
             using var cmd = new MySqlCommand(sql, conn);
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
-                lista.Add(new Department { IdDepartment = reader.GetInt32("id_departament"), Name = reader.GetString("name") });
+                lista.Add(new Department { IdDepartment = reader.GetInt32("id_department"), Name = reader.GetString("name") });
         }
         catch (MySqlException e) { System.Diagnostics.Debug.WriteLine($"Error al listar departamentos: {e.Message}"); }
         return lista;

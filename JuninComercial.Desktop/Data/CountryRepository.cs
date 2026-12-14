@@ -20,6 +20,7 @@ public class CountryRepository
             using var conn = DatabaseConnectionFactory.Create();
             using var cmd = new MySqlCommand(sql, conn);
             using var reader = cmd.ExecuteReader();
+            var ordCode = reader.GetOrdinal("code");
 
             while (reader.Read())
             {
@@ -27,7 +28,7 @@ public class CountryRepository
                 {
                     IdCountry = reader.GetInt32("id_country"),
                     Name = reader.GetString("name"),
-                    Code = reader.GetString("code"),
+                    Code = reader.IsDBNull(ordCode) ? string.Empty : reader.GetString(ordCode),
                 });
             }
         }
@@ -42,7 +43,7 @@ public class CountryRepository
     /// <returns>true si se insertó correctamente; false si hubo un error de base de datos.</returns>
     public bool Insertar(Country c)
     {
-        const string sql = "INSERT INTO country (name, code) VALUES (@name, @code)";
+        const string sql = "INSERT INTO country (name, code, date_create) VALUES (@name, @code, NOW())";
 
         try
         {
@@ -63,7 +64,7 @@ public class CountryRepository
     /// <returns>true si se actualizó correctamente; false si hubo un error de base de datos.</returns>
     public bool Actualizar(Country c)
     {
-        const string sql = "UPDATE country SET name = @name, code = @code WHERE id_country = @id";
+        const string sql = "UPDATE country SET name = @name, code = @code, date_update = NOW() WHERE id_country = @id";
 
         try
         {
